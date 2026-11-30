@@ -25,7 +25,8 @@
     "etsy": "https://www.etsy.com/listing/663469037/knights-river-publishing-christian",
     "ebay": "https://www.ebay.com/itm/392875782485",
     "source": "https://knightsriver.com/product/card9/",
-    "ebayPackOnly": true
+    "ebayPackOnly": true,
+    "description": "Featuring the classical masterwork \u201cChrist in Gethsemane\u201d by European artist Carl Bloch"
   },
   {
     "slug": "card8",
@@ -37,7 +38,8 @@
       {
         "src": "/images/card8-0.jpg",
         "alt": "Christ in the House of Martha and Mary \u2013 Vermeer \u2014 front",
-        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card8_product_image_72.png?fit=1588%2C2249&ssl=1"
+        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card8_product_image_72.png?fit=1588%2C2249&ssl=1",
+        "displaySrc": "/images/card8-0-artwork.svg"
       },
       {
         "src": "/images/card8-1.jpg",
@@ -53,7 +55,8 @@
     "etsy": "https://www.etsy.com/listing/667524815/knights-river-publishing-christian",
     "ebay": "https://www.ebay.com/itm/393389063270",
     "source": "https://knightsriver.com/product/card8/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "Featuring the classical masterwork \u201cChrist in the House of Martha and Mary\u201d by Dutch artist Vermeer"
   },
   {
     "slug": "card7",
@@ -81,7 +84,8 @@
     "etsy": "https://www.etsy.com/listing/663500405/knights-river-publishing-christian",
     "ebay": "https://www.ebay.com/itm/393389063268",
     "source": "https://knightsriver.com/product/card7/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "Featuring the classical masterwork \u201cChrist\u201d by Dutch artist Rembrandt van Rijn (1606 \u2013 1669)"
   },
   {
     "slug": "assorted",
@@ -99,7 +103,8 @@
     "etsy": "https://www.etsy.com/listing/825874216/assorted-european-masters-greeting-card",
     "ebay": "https://www.ebay.com/itm/392875794625",
     "source": "https://knightsriver.com/product/assorted/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "Eleven different masterworks. One thoughtful collection."
   },
   {
     "slug": "card12",
@@ -127,7 +132,8 @@
     "etsy": "https://www.etsy.com/listing/667530109/knights-river-publishing-christian",
     "ebay": "https://www.ebay.com/itm/393389063259",
     "source": "https://knightsriver.com/product/card12/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "Featuring the classical masterwork \u201cThe Risen Christ\u201d by Dutch artist Rembrandt"
   },
   {
     "slug": "card11",
@@ -139,7 +145,8 @@
       {
         "src": "/images/card11-0.jpg",
         "alt": "The Supper at Emmaus - Rembrandt Painting \u2014 front",
-        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card11_front_72-1.png?fit=1588%2C2249&ssl=1"
+        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card11_front_72-1.png?fit=1588%2C2249&ssl=1",
+        "displaySrc": "/images/card11-0-artwork.svg"
       },
       {
         "src": "/images/card11-1.jpg",
@@ -155,7 +162,8 @@
     "etsy": "https://www.etsy.com/listing/649958370/knights-river-publishing-christian",
     "ebay": "https://www.ebay.com/itm/393389063273",
     "source": "https://knightsriver.com/product/card11/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "Featuring the classical masterwork \u201cThe Supper at Emmaus\u201d by Dutch artist Rembrandt"
   },
   {
     "slug": "card10",
@@ -167,7 +175,8 @@
       {
         "src": "/images/card10-0.jpg",
         "alt": "Christ on the Mount of Olives - Giovanni (Josef Untersberger) \u2014 front",
-        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card10_front_72.png?fit=1588%2C2249&ssl=1"
+        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card10_front_72.png?fit=1588%2C2249&ssl=1",
+        "displaySrc": "/images/card10-0-artwork.svg"
       },
       {
         "src": "/images/card10-1.jpg",
@@ -183,7 +192,8 @@
     "etsy": "https://www.etsy.com/listing/663795727/knightsriver-publishing-christian",
     "ebay": "https://www.ebay.com/itm/393389060022",
     "source": "https://knightsriver.com/product/card10/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "Featuring the classical masterwork \u201cChrist on the Mount of Olives\u201d by Austrian painter Giovanni (Josef Untersberger)"
   },
   {
     "slug": "card6",
@@ -211,7 +221,8 @@
     "etsy": "https://www.etsy.com/listing/818946466/knights-river-publishing-christian",
     "ebay": "https://www.ebay.com/itm/393389063264",
     "source": "https://knightsriver.com/product/card6/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "The Raising of Lazarus (1870) by Carl Bloch (1834 \u2013 1890)"
   },
   {
     "slug": "card5",
@@ -239,7 +250,8 @@
     "etsy": "https://www.etsy.com/listing/649666792/knights-river-publishing-christian",
     "ebay": "https://www.ebay.com/itm/393389065654",
     "source": "https://knightsriver.com/product/card5/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "Christ with Arms Folded (1661) is a popular Old Masters painting by Rembrandt van Rijn (1606 \u2013 1669)"
   },
   {
     "slug": "card4",
@@ -262,7 +274,8 @@
     "etsy": "https://www.etsy.com/listing/839768059/knights-river-publishing-christian",
     "ebay": "https://www.ebay.com/itm/393389063263",
     "source": "https://knightsriver.com/product/card4/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "The Face of Christ (1648) is a popular Old Masters painting by Rembrandt van Rijn."
   },
   {
     "slug": "card3",
@@ -290,7 +303,8 @@
     "etsy": "https://www.etsy.com/listing/825872114/knights-river-publishing-christian",
     "ebay": "https://www.ebay.com/itm/393389063258",
     "source": "https://knightsriver.com/product/card3/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "Healing of the Blind Man (1863) by Carl Bloch (1834 -1890)"
   },
   {
     "slug": "card2",
@@ -302,7 +316,8 @@
       {
         "src": "/images/card2-0.jpg",
         "alt": "Christ Preaching \u2013 Rembrandt Etching \u2014 front",
-        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card2_front_72.png?fit=1588%2C2249&ssl=1"
+        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card2_front_72.png?fit=1588%2C2249&ssl=1",
+        "displaySrc": "/images/card2-0-artwork.svg"
       },
       {
         "src": "/images/card2-1.jpg",
@@ -318,7 +333,8 @@
     "etsy": "https://www.etsy.com/listing/839775681/knights-river-publishing-christian",
     "ebay": "https://www.ebay.com/itm/393389063262",
     "source": "https://knightsriver.com/product/card2/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "Featuring the classical masterwork \u201cChrist Preaching\u201d by Dutch artist Rembrandt."
   },
   {
     "slug": "card1",
@@ -346,6 +362,7 @@
     "etsy": "https://www.etsy.com/listing/832843503/knights-river-publishing-christian",
     "ebay": "https://www.ebay.com/itm/393389063267",
     "source": "https://knightsriver.com/product/card1/",
-    "ebayPackOnly": false
+    "ebayPackOnly": false,
+    "description": "Featuring the classical masterwork \u201cThe Ascension of Christ\u201d by Dutch artist Rembrandt."
   }
 ]

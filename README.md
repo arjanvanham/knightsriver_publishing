@@ -17,7 +17,7 @@ pnpm check:launch
 
 ## Edit the catalog
 
-`src/data/products.json` contains each product's name, artist, images, verse reference (where found), and exact `etsy` and `ebay` URLs. Images are stored locally in `public/images` so removal of WordPress will not break them. `docs/catalog-source.json` preserves the public WooCommerce import for reference. It contains product data only, no orders or customer records.
+`src/data/products.json` contains each product's name, artist, images, verse reference (where found), the original short description, and exact `etsy` and `ebay` URLs. Optional image `displaySrc` values use self-contained SVG viewports to hide white bands without resampling the original JPEG artwork; the original `src` remains available for social previews. Images are stored locally in `public/images` so removal of WordPress will not break them. `docs/catalog-source.json` preserves the public WooCommerce import for reference. It contains product data only, no orders or customer records.
 
 Both marketplace shops were inspected on November 30, 2026:
 
