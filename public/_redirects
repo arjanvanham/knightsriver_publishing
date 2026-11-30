@@ -1,0 +1,7 @@
+/shop/ /#collection 301
+/cart/ /#ordering 301
+/checkout/ /#ordering 301
+/my-account/ /#ordering 301
+/page/2/ /#collection 301
+/product-category/christian-greeting-cards/ /#collection 301
+/privacy-policy/ /privacy/ 301

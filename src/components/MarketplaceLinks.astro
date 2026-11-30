@@ -1,0 +1,8 @@
+---
+interface Props { product: { name: string; etsy: string | null; ebay: string | null; ebayPackOnly?: boolean }; }
+const { product } = Astro.props;
+const shops = [{key:'etsy', label:'Etsy', href:product.etsy, text:'Shop on Etsy'}, {key:'ebay', label:'eBay', href:product.ebay, text:product.ebayPackOnly ? 'eBay · 7-card pack' : 'Shop on eBay'}];
+---
+<div class="marketplaces">
+  {shops.map(shop => shop.href ? <a class={`buy ${shop.key}`} href={shop.href} aria-label={`Shop ${product.name} on ${shop.label}${shop.key === 'ebay' && product.ebayPackOnly ? ' (7-card pack)' : ''}`}>{shop.text}</a> : <span class="buy pending" aria-label={`${shop.label} listing not yet linked`}>{shop.label} · coming soon</span>)}
+</div>

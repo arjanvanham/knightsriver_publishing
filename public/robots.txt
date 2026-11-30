@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://knightsriver.com/sitemap-index.xml

@@ -1,0 +1,28 @@
+{
+  "name": "knightsriver-publishing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "astro check",
+    "validate": "astro check && astro build && node scripts/check-output.mjs",
+    "check:launch": "node scripts/check-output.mjs --launch",
+    "deploy": "pnpm validate && pnpm check:launch && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "~5.9.3",
+    "wrangler": "4.168.0"
+  }
+}
