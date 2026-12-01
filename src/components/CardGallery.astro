@@ -1,0 +1,68 @@
+---
+import { displaySource } from '../lib/images';
+interface Props { name: string; images: { src: string; alt: string; displaySrc?: string }[]; }
+const { name, images } = Astro.props;
+const views = images.map(img => ({ ...img, display: displaySource(img), label: img.alt.endsWith(' — back') ? 'Back' : img.alt.endsWith(' — open card') ? 'Open card' : images.length === 1 ? 'Collection' : 'Front' }));
+---
+<div class="gallery" id="card-gallery">
+  <a class="main-image" id="enlarge-card" href={views[0].src} aria-label={`Enlarge ${name}`}><img id="main-image" src={views[0].display} alt={views[0].alt} width="565" height="800" /><span class="enlarge-label">⤢ View full screen</span></a>
+  <div class="thumbnails" aria-label="Card views">{views.map((img,index) => <a href={img.src} data-view={index} data-src={img.display} data-alt={img.alt} data-label={img.label} aria-label={`Show ${img.label.toLowerCase()}`} aria-current={index === 0 ? 'true' : undefined}><img src={img.display} alt="" width="71" height="100" /><span>{img.label}</span></a>)}</div>
+  <p class="gallery-note">{images.length > 1 ? 'View the artwork and printed card details. Blank inside for your own message.' : 'Eleven designs, ready for a personal message.'}</p>
+  <dialog class="card-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-help">
+    <div class="viewer-shell">
+      <header class="viewer-toolbar"><div><h2 id="viewer-title">{name}</h2><p id="viewer-caption" aria-live="polite"></p></div><button type="button" class="viewer-close" autofocus aria-label="Close full-screen viewer">Close ×</button></header>
+      <div class="viewer-stage" tabindex="0" aria-label="Card image; scroll to explore when zoomed"><div class="viewer-canvas"><img id="viewer-image" src={views[0].display} alt={views[0].alt} /></div></div>
+      <div class="viewer-controls"><button type="button" data-direction="-1" aria-label="Previous card view" hidden={images.length < 2}>← Previous</button><button type="button" id="viewer-zoom" aria-pressed="false">Zoom in</button><button type="button" data-direction="1" aria-label="Next card view" hidden={images.length < 2}>Next →</button></div>
+      <p id="viewer-help">Use the arrows to change views. Zoom in, then scroll to explore. Escape closes the viewer.</p>
+    </div>
+  </dialog>
+</div>
+<script>
+  const gallery = document.querySelector<HTMLElement>('#card-gallery')!;
+  const main = gallery.querySelector<HTMLImageElement>('#main-image')!;
+  const opener = gallery.querySelector<HTMLAnchorElement>('#enlarge-card')!;
+  const thumbnails = [...gallery.querySelectorAll<HTMLAnchorElement>('[data-view]')];
+  const dialog = gallery.querySelector<HTMLDialogElement>('dialog')!;
+  const viewerImage = gallery.querySelector<HTMLImageElement>('#viewer-image')!;
+  const stage = gallery.querySelector<HTMLElement>('.viewer-stage')!;
+  const zoom = gallery.querySelector<HTMLButtonElement>('#viewer-zoom')!;
+  let selected = 0;
+  let returnFocus: HTMLElement | null = null;
+  let previousOverflow = '';
+  function resetZoom() {
+    stage.classList.remove('is-zoomed'); zoom.setAttribute('aria-pressed', 'false'); zoom.textContent = 'Zoom in'; stage.scrollTo(0, 0);
+  }
+  function select(index: number) {
+    selected = (index + thumbnails.length) % thumbnails.length;
+    const thumb = thumbnails[selected];
+    main.src = viewerImage.src = thumb.dataset.src!;
+    main.alt = viewerImage.alt = thumb.dataset.alt!;
+    opener.href = thumb.href;
+    thumbnails.forEach((item, i) => { if (i === selected) item.setAttribute('aria-current', 'true'); else item.removeAttribute('aria-current'); });
+    gallery.querySelector('#viewer-caption')!.textContent = `${thumb.dataset.label} · ${selected + 1} of ${thumbnails.length}`;
+    resetZoom();
+  }
+  function openViewer(index = selected) {
+    if (typeof dialog.showModal !== 'function') { window.location.href = thumbnails[index].href; return; }
+    returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : opener;
+    select(index); previousOverflow = document.body.style.overflow;
+    dialog.showModal(); document.body.style.overflow = 'hidden';
+  }
+  thumbnails.forEach((thumb, i) => thumb.addEventListener('click', event => { event.preventDefault(); select(i); }));
+  opener.addEventListener('click', event => { event.preventDefault(); openViewer(); });
+  document.querySelectorAll<HTMLButtonElement>('[data-open-back]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => { const index = thumbnails.findIndex(t => t.dataset.label === 'Back'); if (index >= 0) openViewer(index); });
+  });
+  document.querySelector('[data-back-preview]')?.addEventListener('click', event => { event.preventDefault(); const index = thumbnails.findIndex(t => t.dataset.label === 'Back'); if (index >= 0) openViewer(index); });
+  dialog.querySelector('.viewer-close')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => { document.body.style.overflow = previousOverflow; resetZoom(); returnFocus?.focus(); });
+  dialog.querySelectorAll<HTMLButtonElement>('[data-direction]').forEach(button => button.addEventListener('click', () => select(selected + Number(button.dataset.direction))));
+  dialog.addEventListener('keydown', event => {
+    // Preserve arrow-key scrolling while the image is enlarged.
+    if (stage.classList.contains('is-zoomed')) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); select(selected + (event.key === 'ArrowRight' ? 1 : -1)); }
+  });
+  zoom.addEventListener('click', () => { const zoomed = stage.classList.toggle('is-zoomed'); zoom.setAttribute('aria-pressed', String(zoomed)); zoom.textContent = zoomed ? 'Fit to screen' : 'Zoom in'; stage.scrollTo(zoomed ? (stage.scrollWidth - stage.clientWidth) / 2 : 0, zoomed ? (stage.scrollHeight - stage.clientHeight) / 2 : 0); });
+  select(0);
+</script>

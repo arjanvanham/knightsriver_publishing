@@ -1,4 +1,5 @@
 ---
+import { occasions } from '../data/cardDetails';
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import products from '../data/products.json';
@@ -11,9 +12,10 @@ import products from '../data/products.json';
   <div class="qualities"><div class="wrap"><span><b>Art with meaning</b>European and Dutch masters</span><span><b>Space for your words</b>Blank inside, inspiration on the back</span><span><b>Made to be shared</b>5 × 7 inch cards with envelopes</span></div></div>
   <section id="collection" class="section wrap">
     <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Find the card that speaks to you.</h2></div><p>For a celebration, a word of comfort,<br />or simply keeping in touch.</p></div>
-    <form class="filters" role="search" onsubmit="return false"><div><label for="search">Find a card</label><input id="search" type="search" placeholder="Search artwork or artist" /></div><div><label for="artist">Artist</label><select id="artist"><option value="">All artists & collections</option>{[...new Set(products.map(p=>p.artist))].map(a=><option value={a}>{a}</option>)}</select></div><p id="results-count" role="status" aria-live="polite">{products.length} designs & sets</p></form>
+    <form class="filters" role="search" onsubmit="return false"><div><label for="search">Find a card</label><input id="search" type="search" placeholder="Search artwork or artist" /></div><div><label for="artist">Artist</label><select id="artist"><option value="">All artists & collections</option>{[...new Set(products.map(p=>p.artist))].map(a=><option value={a}>{a}</option>)}</select></div><div><label for="occasion">Occasion</label><select id="occasion"><option value="">All occasions</option>{occasions.map(o=><option value={o.id}>{o.label}</option>)}</select></div><p id="results-count" role="status" aria-live="polite">{products.length} designs & sets</p><button id="clear-filters" class="clear-filters" type="button" hidden>Clear filters</button></form>
+    <p class="filter-note">Occasions are suggestions to help you choose. Every card is blank inside.</p>
     <div class="product-grid">{products.map(product=><ProductCard product={product} />)}</div>
-    <div id="empty" class="empty" hidden><h3>No cards found.</h3><p>Try another title or artist.</p><button id="reset" class="button" type="button">Show all cards</button></div>
+    <div id="empty" class="empty" hidden><h3>No cards found.</h3><p>Try another title, artist, or occasion.</p><button id="reset" class="button" type="button">Show all cards</button></div>
   </section>
   <section class="story-band"><div class="wrap story-inner"><div><p class="eyebrow">FROM OUR FAMILY TO YOURS</p><h2>Rooted in tradition.<br />Sent with love.</h2></div><div><p>Based in California’s Napa Valley, Knightsriver Publishing brings our European roots to a collection of inspirational greeting cards. We pair expressive works of art with space for a personal message.</p><a class="text-link" href="/about/">The story behind Knightsriver</a></div></div></section>
   <section id="ordering" class="section wrap ordering"><div><p class="eyebrow">A SIMPLE WAY TO SHARE</p><h2>Choose your card.<br />Choose your shop.</h2><p>Browse the artwork here, then follow the card’s Etsy or eBay link to select available quantities and place your order.</p></div><div class="faq"><details open><summary>Where do I pay for my order?</summary><p>Checkout takes place on Etsy or eBay. Your chosen marketplace handles payment and order confirmation.</p></details><details><summary>Where can I check prices and delivery?</summary><p>The linked marketplace listing has the current price, available packs, shipping details, and estimated delivery. Availability may differ between shops.</p></details><details><summary>What is inside the cards?</summary><p>The cards are blank inside for your own message, with inspirational text on the back. Open any card to view its available front, unfolded, and back images.</p></details><details><summary>Who can help with an order?</summary><p>Use the order’s messaging option in the Etsy or eBay account where you purchased it, so we can find the relevant order details.</p></details></div></section>
@@ -21,16 +23,25 @@ import products from '../data/products.json';
 <script>
   const search = document.querySelector<HTMLInputElement>('#search')!;
   const artist = document.querySelector<HTMLSelectElement>('#artist')!;
+  const occasion = document.querySelector<HTMLSelectElement>('#occasion')!;
+  const clear = document.querySelector<HTMLButtonElement>('#clear-filters')!;
+  const initialOccasion = new URLSearchParams(location.search).get('occasion');
+  if ([...occasion.options].some(option => option.value === initialOccasion)) occasion.value = initialOccasion!;
   const cards = [...document.querySelectorAll<HTMLElement>('.product-card')];
   function filter() {
     const query = search.value.trim().toLowerCase(); let count = 0;
     for (const card of cards) {
-      const matches = (!artist.value || card.dataset.artist === artist.value) && `${card.dataset.name} ${card.dataset.artist}`.toLowerCase().includes(query);
+      const matches = (!occasion.value || card.dataset.occasions?.split(' ').includes(occasion.value)) && (!artist.value || card.dataset.artist === artist.value) && `${card.dataset.name} ${card.dataset.artist}`.toLowerCase().includes(query);
       card.hidden = !matches; if(matches) count++;
     }
+    const url = new URL(location.href);
+    if (occasion.value) url.searchParams.set('occasion', occasion.value); else url.searchParams.delete('occasion');
+    history.replaceState(null, '', url);
+    clear.hidden = !query && !artist.value && !occasion.value;
     document.querySelector('#results-count')!.textContent = `${count} ${count === 1 ? 'design or set' : 'designs & sets'}`;
     document.querySelector<HTMLElement>('#empty')!.hidden = count > 0;
   }
-  search.addEventListener('input', filter); artist.addEventListener('change', filter);
-  document.querySelector('#reset')!.addEventListener('click', () => { search.value=''; artist.value=''; filter(); search.focus(); });
+  search.addEventListener('input', filter); artist.addEventListener('change', filter); occasion.addEventListener('change', filter);
+  function reset() { search.value=''; artist.value=''; occasion.value=''; filter(); search.focus(); }
+  document.querySelector('#reset')!.addEventListener('click', reset); clear.addEventListener('click', reset); filter();
 </script>

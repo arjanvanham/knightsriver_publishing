@@ -1,0 +1,35 @@
+---
+import { occasions, messages, type Occasion } from '../data/cardDetails';
+interface Props { suggested: Occasion[]; }
+const { suggested } = Astro.props;
+const selectedOccasions = suggested.map(id => occasions.find(o => o.id === id)!);
+---
+<section id="words-to-write" class="card-section words-section">
+  <div class="section-heading"><div><p class="eyebrow">A LITTLE HELP GETTING STARTED</p><h2>Words to write.</h2></div><p>The inside is blank.<br />Make the message your own.</p></div>
+  <p class="section-intro">A few original suggestions for your handwritten note. Add a name, a shared memory, or a small detail that only you could write.</p>
+  <div class="message-picker" hidden><label for="message-occasion">What would you like to say?</label><select id="message-occasion">{selectedOccasions.map(o => <option value={o.id}>{o.label}</option>)}</select></div>
+  {selectedOccasions.map(occasion => <div class="message-group" data-occasion={occasion.id}><h3>{occasion.label}</h3><div class="message-grid">{messages[occasion.id].map(message => <article class="message-card"><h4>{message.tone}</h4><p class="message-text">{message.text}</p><button class="copy-message" type="button" hidden aria-label={`Copy message: ${message.tone}`}>Copy message</button></article>)}</div></div>)}
+  <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+</section>
+<script>
+  const section = document.querySelector<HTMLElement>('#words-to-write')!;
+  const picker = section.querySelector<HTMLSelectElement>('#message-occasion')!;
+  const groups = [...section.querySelectorAll<HTMLElement>('.message-group')];
+  function choose() { groups.forEach(group => { group.hidden = group.dataset.occasion !== picker.value; }); }
+  section.querySelector<HTMLElement>('.message-picker')!.hidden = false;
+  picker.addEventListener('change', choose); choose();
+  section.querySelectorAll<HTMLButtonElement>('.copy-message').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const paragraph = button.closest('.message-card')!.querySelector<HTMLElement>('.message-text')!;
+      const status = section.querySelector<HTMLElement>('#copy-status')!;
+      try {
+        await navigator.clipboard.writeText(paragraph.textContent!.trim());
+        status.textContent = 'Message copied. Add your own personal touch when you write it.';
+      } catch {
+        const selection = window.getSelection(); const range = document.createRange(); range.selectNodeContents(paragraph); selection?.removeAllRanges(); selection?.addRange(range);
+        status.textContent = 'Automatic copying is unavailable. The message is selected so you can copy it manually.';
+      }
+    });
+  });
+</script>
