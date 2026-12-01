@@ -37,6 +37,13 @@ for(const file of pages) {
   }
 }
 check(readFileSync('dist/404.html','utf8').includes('noindex'), '404 must be noindex');
+const home = readFileSync('dist/index.html', 'utf8');
+check(!/href="https:\/\/www\.(?:etsy\.com\/listing|ebay\.com\/itm)\//.test(home), 'Homepage must lead to card details before marketplace listings');
+for (const product of products) check(home.includes(`href="/product/${product.slug}/"`), `Homepage missing detail link for ${product.slug}`);
+const sitemapIndex = readFileSync('dist/sitemap.xml', 'utf8');
+check(sitemapIndex === readFileSync('dist/sitemap-index.xml', 'utf8'), 'sitemap.xml must match the generated sitemap index');
+check(sitemapIndex.includes('<sitemapindex') && sitemapIndex.includes('https://knightsriver.com/sitemap-0.xml'), 'sitemap.xml must reference the canonical URL sitemap');
+check(readFileSync('dist/robots.txt', 'utf8').includes('Sitemap: https://knightsriver.com/sitemap.xml'), 'robots.txt must advertise sitemap.xml');
 const sitemap = readFileSync('dist/sitemap-0.xml','utf8');
 for(const p of products) check(sitemap.includes(`/product/${p.slug}/`), `Sitemap missing ${p.slug}`);
 check(!sitemap.includes('/404/'), 'Sitemap includes 404');
