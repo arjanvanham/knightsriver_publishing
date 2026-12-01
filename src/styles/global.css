@@ -43,9 +43,9 @@
 }
 
 @layer layout {
-  .explore-card{margin-top:auto;gap:.75rem;padding:.7rem 1rem;font-size:.875rem}.explore-card span{margin-left:auto}
-  .detail-links{display:grid;gap:.65rem;margin-block:1.8rem 2rem}.detail-links h2{font-size:1.4rem;margin-bottom:.25rem;letter-spacing:-.02em}.detail-links>a{display:flex;align-items:center;gap:1rem;background:var(--soft);border:1px solid #bac6b6;border-radius:4px;padding:1rem;text-decoration:none;min-height:76px}.detail-links>a:hover{background:#e0e8da;border-color:var(--ink);color:var(--ink)}.detail-links strong{display:block;font-size:1.0625rem;font-weight:600}.detail-links small{display:block;color:var(--muted);font-size:.8125rem;line-height:1.5;margin-top:.2rem}.detail-link-icon{font-family:var(--serif);font-size:1.3rem;color:#64774f}.detail-link-arrow{margin-left:auto;font-size:1.4rem}
+  .explore-card{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:auto;gap:.65rem;padding:.5rem 0;font-size:.875rem;font-weight:600;color:var(--ink);text-decoration:none}.explore-card:hover{text-decoration:underline;text-underline-offset:.3em}.explore-card span{font-weight:400}
+  .detail-links{display:grid;gap:.65rem;margin-block:1.8rem 2rem}.detail-links h2{font-size:1.4rem;margin-bottom:.25rem;letter-spacing:-.02em}.detail-links>a{display:flex;align-items:center;gap:1rem;background:var(--soft);border:1px solid #bac6b6;border-radius:4px;padding:1rem;text-decoration:none;min-height:76px}.detail-links>a:hover{background:#e0e8da;border-color:var(--ink);color:var(--ink)}.detail-links strong{display:block;font-size:1.0625rem;font-weight:600}.detail-links small{display:block;color:var(--muted);font-size:.8125rem;line-height:1.5;margin-top:.2rem}.detail-link-arrow{margin-left:auto;font-size:1.4rem}
 }
 @layer responsive {
-  @media(max-width:700px){.explore-card{padding:.7rem .6rem;font-size:.8125rem;gap:.35rem}.detail-links>a{padding:.85rem;gap:.8rem}.detail-links strong{font-size:1rem}}
+  @media(max-width:700px){.explore-card{font-size:.8125rem;gap:.4rem}.detail-links>a{padding:.85rem;gap:.8rem}.detail-links strong{font-size:1rem}}
 }

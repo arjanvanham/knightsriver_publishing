@@ -2,7 +2,9 @@
 import { occasions, messages, type Occasion } from '../data/cardDetails';
 interface Props { suggested: Occasion[]; }
 const { suggested } = Astro.props;
-const selectedOccasions = suggested.map(id => occasions.find(o => o.id === id)!);
+// Offer Christmas on every card, first in the picker for the holiday season.
+const messageOccasions: Occasion[] = ['christmas', ...suggested.filter(id => id !== 'christmas')];
+const selectedOccasions = messageOccasions.map(id => occasions.find(o => o.id === id)!);
 ---
 <section id="words-to-write" class="card-section words-section">
   <div class="section-heading"><div><p class="eyebrow">A LITTLE HELP GETTING STARTED</p><h2>Words to write.</h2></div><p>The inside is blank.<br />Make the message your own.</p></div>
