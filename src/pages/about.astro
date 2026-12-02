@@ -1,4 +1,84 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Our story"><article class="wrap prose section"><p class="eyebrow">OUR STORY</p><h1>European roots.<br />A personal connection.</h1><p class="intro">Knightsriver Publishing is based in California’s Napa Valley, with roots in European tradition and a love for meaningful art.</p><h2>Art that brings us closer</h2><p>Our greeting cards feature Christian works by European and Dutch artists, including Rembrandt, Vermeer, Carl Bloch, and Giovanni. Expressive paintings invite reflection; a handwritten message makes each card your own.</p><h2>The name behind the cards</h2><p>The knight comes from our family coat of arms and represents Christian virtues. The river recalls the trees of life in Revelation 22:2, whose leaves bring healing to the nations.</p><h2>For the words that matter</h2><p>Printed in the USA, our 5 × 7 inch cards include envelopes, inspirational text on the back, and blank interiors. Send encouragement, celebrate a birthday, offer comfort, or mark Christmas and Easter with a personal note.</p><a class="button" href="/#collection">Find your card</a></article></Base>
+<Base title="About us · Our story" description="Discover Knightsriver Publishing’s European roots, family coat of arms, and Christian inspiration behind our fine art greeting cards from Napa Valley.">
+  <article class="wrap about-page">
+    <header class="about-intro">
+      <p class="eyebrow">ABOUT KNIGHTSRIVER</p>
+      <h1>European roots.<br />A personal connection.</h1>
+      <p class="intro">From California’s Napa Valley, we share inspirational greeting cards shaped by our European heritage, Christian faith, and love of meaningful art.</p>
+      <p>A painting can invite a moment of reflection. A handwritten note makes that moment personal. Our cards bring the two together, with art on the front, inspirational words on the back, and room inside for your own message.</p>
+    </header>
+
+    <section class="about-name" aria-labelledby="name-heading">
+      <div class="about-copy">
+        <p class="eyebrow">OUR FAMILY & OUR FAITH</p>
+        <h2 id="name-heading">Why Knights River?</h2>
+        <p>Our name brings together two images that hold special meaning for us: the knight in our family coat of arms and the river of life in Scripture.</p>
+        <h3>The knight</h3>
+        <p>The armored knight in our family coat of arms represents the struggle of virtue against vice. In this Christian symbolism, the pieces of armor stand for virtues that equip the knight to meet that challenge. It is a connection to both our family heritage and the values behind our work.</p>
+        <h3>The river</h3>
+        <p>The river recalls Revelation 22:2: trees of life growing on either side, bearing twelve crops of fruit with a fresh crop each month, and leaves for the healing of the nations. This image of life, renewal, and healing is part of the inspiration behind Knightsriver.</p>
+      </div>
+      <figure class="family-arms">
+        <img src="/images/family-coat-of-arms.jpg" alt="Our family coat of arms, with a knight’s helmet, a blue lion, and a blue-and-white shield" width="839" height="799" />
+        <figcaption>Our family coat of arms—the inspiration for the knight in our name.</figcaption>
+      </figure>
+    </section>
+
+    <section class="about-art" aria-labelledby="art-heading">
+      <figure class="about-artwork">
+        <a href="/product/card10/" aria-label="Explore the Christ on the Mount of Olives card"><img src="/images/card10-0-artwork.svg" alt="Christ seated in prayer beneath an evening sky in Christ on the Mount of Olives" width="847" height="610" loading="lazy" /></a>
+        <figcaption><em>Christ on the Mount of Olives</em><br />Giovanni (Josef Untersberger)</figcaption>
+      </figure>
+      <div class="about-copy">
+        <p class="eyebrow">THE ART BEHIND THE CARDS</p>
+        <h2 id="art-heading">Why European Old Masters?</h2>
+        <p>We are drawn to the warmth and humanity in Christian paintings by European and Dutch masters. In works by Rembrandt, Vermeer, and other painters of the Dutch Golden Age, we see a Christ who feels close to people and their emotions.</p>
+        <p>That sense of connection guides our collection. Alongside these seventeenth-century works, we feature paintings by artists such as Carl Bloch and Giovanni. Through their expressions, gestures, and use of light, these images invite us to pause, reflect, and share something meaningful with another person.</p>
+      </div>
+    </section>
+
+    <section class="about-offering" aria-labelledby="offering-heading">
+      <div class="about-copy">
+        <p class="eyebrow">OUR OFFERING</p>
+        <h2 id="offering-heading">For the words that matter.</h2>
+        <p>Our cards are printed in the USA on quality cardstock. Each measures 5 × 7 inches when folded and opens to 10 × 7 inches, with a blank interior for your message and an envelope included. Inspirational text on the back accompanies the artwork on the front.</p>
+        <p>Send one for a birthday, a wedding, a celebration, or a word of congratulations. Offer sympathy, say thank you, or reach out to friends and family at Christmas and Easter. With no printed greeting inside, each card leaves the occasion—and the words—to you.</p>
+        <p>Explore the collection here, open a card to see its artwork and printed details, and find a little inspiration in “Words to write.” When you are ready to order, choose the Etsy or eBay link on that card’s page for current prices, available packs, and delivery information.</p>
+        <a class="text-link about-collection-link" href="/#collection">Explore the card collection</a>
+      </div>
+    </section>
+  </article>
+</Base>
+<style>
+  .about-page { padding-block: 4.5rem 5rem; }
+  .about-intro { max-width: 820px; margin-bottom: 4rem; }
+  .about-intro h1 { font-size: clamp(2.8rem, 5vw, 4.5rem); margin-bottom: 1.8rem; }
+  .about-intro .intro { font-size: 1.25rem; margin-bottom: 1.2rem; }
+  .about-intro > p:last-child, .about-copy > p:not(.eyebrow) { font-size: 1.0625rem; }
+  .about-name, .about-art { display: grid; align-items: center; gap: 4rem; border-top: 1px solid var(--line); padding-block: 3.5rem; }
+  .about-name { grid-template-columns: 1.4fr 1fr; }
+  .about-art { grid-template-columns: 1fr 1.2fr; }
+  .about-copy h2 { margin-bottom: 1.4rem; }
+  .about-copy h3 { font-size: 1.65rem; margin-block: 1.7rem .7rem; }
+  .about-copy > p + p { margin-top: 1.2rem; }
+  .family-arms { max-width: 340px; justify-self: center; }
+  .family-arms img { width: 100%; height: auto; background: white; padding: 1rem; }
+  figcaption { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-top: 1rem; }
+  .family-arms figcaption { text-align: center; }
+  .about-artwork { background: var(--soft); padding: 1.5rem; }
+  .about-artwork img { width: 100%; height: auto; }
+  .about-offering { border-top: 1px solid var(--line); padding-top: 3.5rem; }
+  .about-offering .about-copy { max-width: 760px; }
+  .about-collection-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.5rem; }
+  @media (max-width: 1000px) { .about-name, .about-art { gap: 2.5rem; } }
+  @media (max-width: 700px) {
+    .about-page { padding-block: 3rem; }
+    .about-intro { margin-bottom: 2.5rem; }
+    .about-name, .about-art { grid-template-columns: 1fr; gap: 2rem; padding-block: 2.5rem; }
+    .family-arms { max-width: 270px; }
+    .about-art .about-copy { grid-row: 1; }
+    .about-offering { padding-top: 2.5rem; }
+  }
+</style>
