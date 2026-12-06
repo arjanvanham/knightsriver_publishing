@@ -278,35 +278,6 @@
     "description": "The Face of Christ (1648) is a popular Old Masters painting by Rembrandt van Rijn."
   },
   {
-    "slug": "card3",
-    "name": "Healing of the Blind Man",
-    "artist": "Carl Bloch",
-    "kind": "card",
-    "verse": "Matthew 4:23",
-    "images": [
-      {
-        "src": "/images/card3-0.jpg",
-        "alt": "Healing of the Blind Man \u2013 Carl Bloch Painting \u2014 front",
-        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card3_front_72.png?fit=1588%2C2249&ssl=1"
-      },
-      {
-        "src": "/images/card3-1-clean.png",
-        "alt": "Healing of the Blind Man \u2013 Carl Bloch Painting \u2014 open card",
-        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card3_open_72.png?fit=1588%2C2249&ssl=1"
-      },
-      {
-        "src": "/images/card3-2-clean.png",
-        "alt": "Healing of the Blind Man \u2013 Carl Bloch Painting \u2014 back",
-        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card3_back_72.png?fit=1588%2C2249&ssl=1"
-      }
-    ],
-    "etsy": "https://www.etsy.com/listing/825872114/knights-river-publishing-christian",
-    "ebay": "https://www.ebay.com/itm/393389063258",
-    "source": "https://knightsriver.com/product/card3/",
-    "ebayPackOnly": false,
-    "description": "Healing of the Blind Man (1863) by Carl Bloch (1834 -1890)"
-  },
-  {
     "slug": "card2",
     "name": "Christ Preaching",
     "artist": "Rembrandt",
@@ -335,6 +306,35 @@
     "source": "https://knightsriver.com/product/card2/",
     "ebayPackOnly": false,
     "description": "Featuring the classical masterwork \u201cChrist Preaching\u201d by Dutch artist Rembrandt."
+  },
+  {
+    "slug": "card3",
+    "name": "Healing of the Blind Man",
+    "artist": "Carl Bloch",
+    "kind": "card",
+    "verse": "Matthew 4:23",
+    "images": [
+      {
+        "src": "/images/card3-0.jpg",
+        "alt": "Healing of the Blind Man \u2013 Carl Bloch Painting \u2014 front",
+        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card3_front_72.png?fit=1588%2C2249&ssl=1"
+      },
+      {
+        "src": "/images/card3-1-clean.png",
+        "alt": "Healing of the Blind Man \u2013 Carl Bloch Painting \u2014 open card",
+        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card3_open_72.png?fit=1588%2C2249&ssl=1"
+      },
+      {
+        "src": "/images/card3-2-clean.png",
+        "alt": "Healing of the Blind Man \u2013 Carl Bloch Painting \u2014 back",
+        "source": "https://i0.wp.com/knightsriver.com/wp-content/uploads/2024/02/card3_back_72.png?fit=1588%2C2249&ssl=1"
+      }
+    ],
+    "etsy": "https://www.etsy.com/listing/825872114/knights-river-publishing-christian",
+    "ebay": "https://www.ebay.com/itm/393389063258",
+    "source": "https://knightsriver.com/product/card3/",
+    "ebayPackOnly": false,
+    "description": "Healing of the Blind Man (1863) by Carl Bloch (1834 -1890)"
   },
   {
     "slug": "card1",

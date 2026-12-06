@@ -1,4 +1,14 @@
 @layer reset, base, layout, responsive;
+/* Keep incomplete collection rows centered, including filtered results. */
+@layer layout {
+  .product-grid.collection-grid{display:flex;flex-wrap:wrap;justify-content:center}
+  .collection-grid>.product-card{flex:0 0 calc((100% - 4rem)/3)}
+}
+@layer responsive {
+  @media(max-width:1000px){.collection-grid>.product-card{flex-basis:calc((100% - 2.6rem)/3)}}
+  @media(max-width:700px){.collection-grid>.product-card{flex-basis:calc((100% - 1rem)/2)}}
+  @media(max-width:370px){.collection-grid>.product-card{flex-basis:100%}}
+}
 @layer reset {
   *,*::before,*::after{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}img{display:block;max-width:100%}button,input,select{font:inherit}[hidden]{display:none!important}
 }
