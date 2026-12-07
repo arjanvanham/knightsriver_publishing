@@ -59,3 +59,44 @@
 @layer responsive {
   @media(max-width:700px){.explore-card{font-size:.8125rem;gap:.4rem}.detail-links>a{padding:.85rem;gap:.8rem}.detail-links strong{font-size:1rem}}
 }
+
+/* Theme preference is applied in the head before the first paint. */
+@layer base {
+  :root { color-scheme: light; }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #e4ece3;
+    --muted: #b5c2b7;
+    --paper: #14221d;
+    --line: #43564b;
+    --soft: #22362c;
+    --gold: #d9bd81;
+  }
+  [data-theme="dark"] a:hover { color: #d9bd81; }
+  [data-theme="dark"] h1 em, [data-theme="dark"] .eyebrow { color: #b6c99b; }
+  [data-theme="dark"] .button, [data-theme="dark"] .buy.etsy { background: #b9cda8; border-color: #b9cda8; color: #14221d; }
+  [data-theme="dark"] .button:hover, [data-theme="dark"] .buy:hover { background: #d2e0c7; color: #14221d; }
+  [data-theme="dark"] .skip { background: var(--paper); }
+}
+@layer layout {
+  .header { flex-wrap: wrap; gap: 1rem 1.5rem; padding-block: 1rem; }
+  .header nav { margin-left: auto; align-items: center; flex-wrap: wrap; }
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .45rem .75rem; background: var(--soft); color: var(--ink); border: 1px solid var(--line); border-radius: 24px; font-size: .8125rem; white-space: nowrap; }
+  .theme-toggle[aria-pressed="true"] { border-color: var(--gold); }
+  .theme-icon { font-size: 1.3rem; line-height: 1; }
+  [data-theme="dark"] .hero-art { background: #293c30; }
+  [data-theme="dark"] .art-caption { color: var(--muted); }
+  [data-theme="dark"] .filters input, [data-theme="dark"] .filters select, [data-theme="dark"] .message-picker select { background-color: var(--soft); border-color: var(--line); }
+  [data-theme="dark"] .filters select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='none' stroke='%23e4ece3' stroke-width='1.5' d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); }
+  [data-theme="dark"] .story-band { background: #213a30; }
+  [data-theme="dark"] .detail-links>a { border-color: var(--line); }
+  [data-theme="dark"] .detail-links>a:hover { background: #314a3b; color: var(--ink); }
+  [data-theme="dark"] .buy.pending { color: var(--muted); border-color: var(--line); }
+}
+@layer responsive {
+  @media(max-width:700px) {
+    .header { flex-direction: row; align-items: center; }
+    .header nav { order: 3; margin-left: 0; width: 100%; }
+    .theme-toggle { margin-left: auto; }
+  }
+}

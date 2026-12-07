@@ -9,6 +9,14 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 <html lang="en">
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem('knightsriver-theme'); } catch {}
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+          ? saved : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      })();
+    </script>
     <title>{title} | {site.name}</title><meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="theme-color" content="#203e36" /><link rel="canonical" href={canonical} />
@@ -25,8 +33,40 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <header class="header wrap">
       <a class="brand" href="/" aria-label="Knightsriver Publishing home"><img src="/favicon.svg" width="40" height="44" alt="" /><span>Knightsriver<small>P U B L I S H I N G</small></span></a>
       <nav aria-label="Main navigation"><a href="/#collection">The collection</a><a href="/about/" aria-current={Astro.url.pathname === '/about/' ? 'page' : undefined}>Our story</a><a href="/#ordering">How to order</a></nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <span aria-hidden="true" class="theme-icon">◐</span><span>Dark mode</span>
+      </button>
     </header>
     <main id="main"><slot /></main>
     <footer><div class="wrap footer-inner"><div><a class="brand" href="/">Knightsriver Publishing</a><p>Art to share. Words to keep.</p></div><div class="footer-nav"><a href="https://www.etsy.com/shop/Knightsriver">Etsy shop</a><a href="https://www.ebay.com/usr/knightriverpublishing">eBay shop</a><a href="/about/">Our story</a><a href="/privacy/">Privacy</a></div><div class="footer-bottom"><span>© {new Date().getUTCFullYear()} Knightsriver Publishing</span><span>From Napa Valley, California</span></div></div></footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+      let explicitChoice = false;
+      try { explicitChoice = ['light', 'dark'].includes(localStorage.getItem('knightsriver-theme') || ''); } catch {}
+      function applyTheme(theme: string) {
+        document.documentElement.dataset.theme = theme;
+        toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#14221d' : '#203e36');
+      }
+      if (toggle) {
+        applyTheme(document.documentElement.dataset.theme || 'light');
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+          const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          explicitChoice = true;
+          applyTheme(theme);
+          try { localStorage.setItem('knightsriver-theme', theme); } catch {}
+        });
+        systemTheme.addEventListener('change', event => {
+          if (!explicitChoice) applyTheme(event.matches ? 'dark' : 'light');
+        });
+        window.addEventListener('storage', event => {
+          if (event.key !== 'knightsriver-theme' && event.key !== null) return;
+          explicitChoice = event.newValue === 'dark' || event.newValue === 'light';
+          applyTheme(explicitChoice ? event.newValue! : (systemTheme.matches ? 'dark' : 'light'));
+        });
+      }
+    </script>
   </body>
 </html>
