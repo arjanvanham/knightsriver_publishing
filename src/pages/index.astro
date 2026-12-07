@@ -1,4 +1,5 @@
 ---
+import { displaySource } from '../lib/images';
 import { occasions } from '../data/cardDetails';
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
@@ -7,7 +8,7 @@ import products from '../data/products.json';
 <Base title="Inspirational fine art greeting cards">
   <section class="hero wrap">
     <div class="hero-copy"><p class="eyebrow">FINE ART. A PERSONAL TOUCH.</p><h1>A little art.<br />A lasting <em>connection.</em></h1><p class="intro">Timeless paintings, thoughtful greetings, and room for your own words. Share something meaningful with someone you love.</p><a class="button" href="#collection">Explore the collection</a><p class="hero-note">European masterpieces. Printed in the USA.</p></div>
-    <div class="hero-art"><div class="art-mount"><img src="/images/card9-0.jpg" alt="Christ in Gethsemane by Carl Bloch, featured on a Knightsriver greeting card" width="565" height="800" fetchpriority="high" /></div><div class="art-caption"><span>Christ in Gethsemane</span><span>Carl Bloch</span></div></div>
+    <div class="hero-art"><div class="art-mount"><img src={displaySource(products.find(product => product.slug === 'card9')!.images[0])} alt="Christ in Gethsemane by Carl Bloch, featured on a Knightsriver greeting card" width="565" height="800" fetchpriority="high" /></div><div class="art-caption"><span>Christ in Gethsemane</span><span>Carl Bloch</span></div></div>
   </section>
   <div class="qualities"><div class="wrap"><span><b>Art with meaning</b>European and Dutch masters</span><span><b>Space for your words</b>Blank inside, inspiration on the back</span><span><b>Made to be shared</b>5 × 7 inch cards with envelopes</span></div></div>
   <section id="collection" class="section wrap">

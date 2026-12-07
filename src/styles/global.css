@@ -100,3 +100,7 @@
     .theme-toggle { margin-left: auto; }
   }
 }
+
+@layer layout {
+  [data-theme="dark"] .art-mount { background: var(--soft); }
+}
