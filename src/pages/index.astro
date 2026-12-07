@@ -7,13 +7,7 @@ import products from '../data/products.json';
 <Base title="Inspirational fine art greeting cards">
   <section class="hero wrap">
     <div class="hero-copy"><p class="eyebrow">FINE ART. A PERSONAL TOUCH.</p><h1>A little art.<br />A lasting <em>connection.</em></h1><p class="intro">Timeless paintings, thoughtful greetings, and room for your own words. Share something meaningful with someone you love.</p><a class="button" href="#collection">Explore the collection</a><p class="hero-note">European masterpieces. Printed in the USA.</p></div>
-    <div class="hero-art hero-slideshow">
-      <video id="collection-slideshow" controls muted loop playsinline preload="metadata" poster="/videos/collection-poster.jpg" width="1080" height="1080" aria-label="Knightsriver greeting card collection: twelve artworks with their titles and artists">
-        <source src="/videos/knightsriver-collection.mp4" type="video/mp4" />
-        <a href="/videos/knightsriver-collection.mp4">Watch the greeting card collection slideshow</a>.
-      </video>
-      <div class="art-caption"><span>Explore our collection</span><span>12 designs · 39 seconds</span></div>
-    </div>
+    <div class="hero-art"><div class="art-mount"><img src="/images/card9-0.jpg" alt="Christ in Gethsemane by Carl Bloch, featured on a Knightsriver greeting card" width="565" height="800" fetchpriority="high" /></div><div class="art-caption"><span>Christ in Gethsemane</span><span>Carl Bloch</span></div></div>
   </section>
   <div class="qualities"><div class="wrap"><span><b>Art with meaning</b>European and Dutch masters</span><span><b>Space for your words</b>Blank inside, inspiration on the back</span><span><b>Made to be shared</b>5 × 7 inch cards with envelopes</span></div></div>
   <section id="collection" class="section wrap">
@@ -50,17 +44,4 @@ import products from '../data/products.json';
   search.addEventListener('input', filter); artist.addEventListener('change', filter); occasion.addEventListener('change', filter);
   function reset() { search.value=''; artist.value=''; occasion.value=''; filter(); search.focus(); }
   document.querySelector('#reset')!.addEventListener('click', reset); clear.addEventListener('click', reset); filter();
-</script>
-
-<style>
-  .hero-slideshow { padding: 1rem; }
-  .hero-slideshow video { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #f5f2eb; box-shadow: 0 14px 32px #18291e25; }
-  .hero-slideshow .art-caption { margin-top: 1rem; flex-wrap: wrap; }
-</style>
-<script>
-  const slideshow = document.querySelector<HTMLVideoElement>('#collection-slideshow');
-  if (slideshow && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    slideshow.muted = true;
-    slideshow.play().catch(() => { /* Native controls remain available when autoplay is blocked. */ });
-  }
 </script>
